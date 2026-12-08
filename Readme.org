@@ -26,6 +26,8 @@ Need Emacs 30 or higher version
                                 :roots ("/home/lizqwer/MyProject/")))
                ("fetch" . (:command "uvx" :args ("mcp-server-fetch")))
                ("qdrant" . (:url "http://localhost:8000/sse"))
+               ("floo" . (:url "https://api.getfloo.com/mcp"
+                           :token (getenv "FLOO_KEY")))
                ("graphlit" . (
                               :command "npx"
                               :args ("-y" "graphlit-mcp-server")
@@ -46,6 +48,8 @@ Need Emacs 30 or higher version
                            :roots ("/home/lizqwer/MyProject/")))
           ("fetch" . (:command "uvx" :args ("mcp-server-fetch")))
           ("qdrant" . (:url "http://localhost:8000/sse"))
+          ("floo" . (:url "https://api.getfloo.com/mcp"
+                      :token "your-floo-api-key"))
           ("graphlit" . (
                           :command "npx"
                           :args ("-y" "graphlit-mcp-server")
@@ -54,6 +58,8 @@ Need Emacs 30 or higher version
                                 :GRAPHLIT_ENVIRONMENT_ID "your-environment-id"
                                 :GRAPHLIT_JWT_SECRET "your-jwt-secret")))))
 #+end_src
+The =floo= entry above is a remote server: [[https://getfloo.com/docs/guides/mcp][Floo]] lets you build and run production web apps with your agent (hosting, Postgres, auth, scheduled jobs and storage, managed through MCP). Set =FLOO_KEY= to your Floo API key; =:token= sends it as an =Authorization: Bearer= header to =https://api.getfloo.com/mcp=.
+
 You can use =mcp-hub-start-all-server= to start all MCP servers, such as launching all MCP servers after starting Emacs.
 #+begin_src elisp
   (add-hook 'after-init-hook
