@@ -62,7 +62,7 @@ Need Emacs 30 or higher version
 #+end_src
 The =floo= entry above is a remote server: [[https://getfloo.com/docs/guides/mcp][Floo]] lets you build and run production web apps with your agent (hosting, Postgres, auth, scheduled jobs and storage, managed through MCP). Set =FLOO_KEY= to your Floo API key; =:token= sends it as an =Authorization: Bearer= header to =https://api.getfloo.com/mcp=.
 
-The =healthvietnam= entry omits =:token= entirely because [[https://github.com/healthvietnam/healthvietnam.com][Health Vietnam]] exposes a public, zero-auth Streamable HTTP MCP endpoint at =https://healthvietnam.com/mcp= with 12 read-only clinical calculator and public-health reference tools (for educational lookup only — do not send personal health information).
+The =healthvietnam= entry omits =:token= entirely because [[https://github.com/healthvietnam/healthvietnam.com][Health Vietnam]] exposes a public, zero-auth Streamable HTTP MCP endpoint at =https://healthvietnam.com/mcp= with 12 read-only tools covering 60 clinical calculators, 52 health quiz methodologies, and multilingual medical reference guides (for educational lookup only — do not send personal health information).
 
 You can use =mcp-hub-start-all-server= to start all MCP servers, such as launching all MCP servers after starting Emacs.
 #+begin_src elisp
