@@ -28,6 +28,9 @@ Need Emacs 30 or higher version
                ("qdrant" . (:url "http://localhost:8000/sse"))
                ("floo" . (:url "https://api.getfloo.com/mcp"
                            :token (getenv "FLOO_KEY")))
+               ("magic-hour" . (:url "https://mcp.magichour.ai/?profile=core"
+                                :token ,(getenv "MAGIC_HOUR_API_KEY")
+                                :timeout 330))
                ("graphlit" . (
                               :command "npx"
                               :args ("-y" "graphlit-mcp-server")
@@ -50,6 +53,9 @@ Need Emacs 30 or higher version
           ("qdrant" . (:url "http://localhost:8000/sse"))
           ("floo" . (:url "https://api.getfloo.com/mcp"
                       :token "your-floo-api-key"))
+          ("magic-hour" . (:url "https://mcp.magichour.ai/?profile=core"
+                           :token "your-magic-hour-api-key"
+                           :timeout 330))
           ("graphlit" . (
                           :command "npx"
                           :args ("-y" "graphlit-mcp-server")
@@ -59,6 +65,8 @@ Need Emacs 30 or higher version
                                 :GRAPHLIT_JWT_SECRET "your-jwt-secret")))))
 #+end_src
 The =floo= entry above is a remote server: [[https://getfloo.com/docs/guides/mcp][Floo]] lets you build and run production web apps with your agent (hosting, Postgres, auth, scheduled jobs and storage, managed through MCP). Set =FLOO_KEY= to your Floo API key; =:token= sends it as an =Authorization: Bearer= header to =https://api.getfloo.com/mcp=.
+
+The =magic-hour= entry connects to [[https://magichour.ai][Magic Hour]], which generates and edits images, video and audio ([[https://docs.magichour.ai/integration/model-context-protocol][MCP guide]]). Its generation tools spend credits on your account. =:timeout= is raised because waiting for a video can take several minutes.
 
 You can use =mcp-hub-start-all-server= to start all MCP servers, such as launching all MCP servers after starting Emacs.
 #+begin_src elisp
