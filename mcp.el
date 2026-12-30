@@ -912,7 +912,15 @@ the process is still alive.  An MCP server does not exit by itself, so kill
 it first."
   (let ((process (jsonrpc--process connection)))
     (when (and (processp process) (process-live-p process))
-      (delete-process process))))
+      (delete-process process)
+      ;; The stderr pipe can outlive the server until Emacs reads EOF.
+      ;; An immediate restart reuses its buffer name in jsonrpc.el.
+      (when-let* (((eq (mcp--connection-type connection) 'stdio))
+                  (buffer (jsonrpc-stderr-buffer connection))
+                  ((buffer-live-p buffer))
+                  (pipe (get-buffer-process buffer))
+                  ((eq (process-type pipe) 'pipe)))
+        (set-process-query-on-exit-flag pipe nil)))))
 
 (defun mcp--parse-tool-args (properties required)
   "Parse tool arguments from PROPERTIES and REQUIRED lists.
